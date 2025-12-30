@@ -1,0 +1,79 @@
+/* Không dùng @tailwind directive khi chạy CDN */
+
+html, body, #root {
+  height: 100%;
+}
+
+
+body {
+  min-height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+
+  font-family: 'Roboto', sans-serif;
+  background-color: #111827; /* gray-900 */
+  color: white;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Hiệu ứng xuất hiện mượt mà */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Hiệu ứng Zoom lặp lại cho chữ THẮNG */
+@keyframes zoomLoop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.animate-zoom-loop {
+  animation: zoomLoop 1.5s infinite ease-in-out;
+}
+
+/* Hiệu ứng viền chữ */
+.text-stroke {
+  -webkit-text-stroke: 1px black;
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Tùy chỉnh thanh cuộn (Scrollbar) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5); /* gray-400 */
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.8);
+}
+
+/* Ẩn thanh cuộn nhưng vẫn cuộn được */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe-area helpers (iPhone notch) */
+.safe-area {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
