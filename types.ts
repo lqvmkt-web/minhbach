@@ -23,6 +23,7 @@ export enum GameSubType {
   POOL_9 = '9 Bi',
   POOL_10 = '10 Bi',
   POOL_15 = '15 Bi',
+  POOL_FREE = 'Pool Tự Do',
   NONE = ''
 }
 
@@ -64,6 +65,8 @@ export interface MatchState {
   highRuns: number[];
   averages: number[];
   currentRun: number;
+  isShotClockPaused?: boolean;
+  startingPlayerIndex?: number;
 }
 
 export enum UserRole {
@@ -101,10 +104,12 @@ export interface BilliardTable {
   name: string;
   type: GameType;
   status: TableStatus;
-  currentStart?: any; 
+  currentStart?: any;
   matchData?: MatchState | null;
   cameraUrl?: string;
   currentConfig?: MatchConfig | null; // 👈 Quan trọng cho chuyển bàn
+  transferringTo?: string | null;
+  hourlyRate?: number;
 }
 
 export interface MenuItem {

@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "bangdiembida"
-  }
+    "default": "smido-tydo",
+    "tydo": "smido-tydo"
+  },
+  "targets": {},
+  "etags": {}
 }
