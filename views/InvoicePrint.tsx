@@ -6,12 +6,9 @@ type InvoicePrintProps = {
   onConfirm?: () => Promise<void> | void;
 };
 
-const BANK_CONFIG = {
-  BANK_ID: 'MBBank',
-  ACCOUNT_NO: '0984444242',
-  ACCOUNT_NAME: 'LUONG QUANG VINH',
-  TEMPLATE: 'compact'
-};
+import { APP_CONFIG } from '../config/appConfig';
+
+const BANK_CONFIG = APP_CONFIG.BANK;
 
 export const InvoicePrint: React.FC<InvoicePrintProps> = ({ invoice, onClose, onConfirm }) => {
   const fmt = (n: number) => Number(n || 0).toLocaleString('vi-VN');

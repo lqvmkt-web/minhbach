@@ -9,14 +9,11 @@ import {
     doc, updateDoc, arrayUnion, onSnapshot, query, where,
     collection, addDoc, serverTimestamp, writeBatch, deleteDoc
 } from 'firebase/firestore';
-import { NVRPlayer } from '../components/common/NVRPlayer';
+import { CameraPlayer } from '../components/CameraPlayer';
 
-const BANK_CONFIG = {
-    BANK_ID: 'MBBank',
-    ACCOUNT_NO: '0984444242',
-    ACCOUNT_NAME: 'LUONG QUANG VINH',
-    TEMPLATE: 'compact'
-};
+import { APP_CONFIG } from '../config/appConfig';
+
+const BANK_CONFIG = APP_CONFIG.BANK;
 
 const formatVND = (n: number) => (n || 0).toLocaleString('vi-VN') + ' đ';
 const formatElapsed = (ms: number) => {
@@ -412,7 +409,7 @@ export const PoolScoreboard: React.FC<PoolScoreboardProps> = ({ config, initialS
                             <RefreshCw size={14} /> Ván Mới
                         </button>
                     </div>
-                    <div className="flex-1 bg-black relative"><NVRPlayer url={config.cameraUrl} /></div>
+                    <div className="flex-1 bg-black relative"><CameraPlayer src={config.cameraUrl} className="w-full h-full" /></div>
                     <div className="flex-[1.5] min-h-0 p-4 bg-gray-800 space-y-4 flex flex-col overflow-hidden">
                         <div className="flex justify-between items-center text-sm text-gray-400 font-bold uppercase border-b border-white/5 pb-2 shrink-0">
                             <span>Thời gian</span>

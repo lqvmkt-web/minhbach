@@ -48,12 +48,9 @@ interface CartItem extends MenuItem {
     quantity: number;
 }
 
-const BANK_CONFIG = {
-    BANK_ID: 'MBBank',
-    ACCOUNT_NO: '0984444242',
-    ACCOUNT_NAME: 'LUONG QUANG VINH',
-    TEMPLATE: 'compact'
-};
+import { APP_CONFIG } from '../config/appConfig';
+
+const BANK_CONFIG = APP_CONFIG.BANK;
 
 const uid = () => Math.random().toString(16).slice(2) + Date.now().toString(16);
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));

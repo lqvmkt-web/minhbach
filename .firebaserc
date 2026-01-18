@@ -1,9 +1,7 @@
 {
   "projects": {
-    "default": "smido-tydo",
-    "tydo": "smido-tydo",
-    "staging": "tydo-81f8d"
-  },
-  "targets": {},
-  "etags": {}
+    "default": "puma-ab193",
+    "phongcach": "phongcach-ac29e",
+    "tydo": "tydo-81f8d"
+  }
 }

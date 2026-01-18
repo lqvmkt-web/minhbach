@@ -55,7 +55,8 @@ export const MatchSetup: React.FC<MatchSetupProps> = ({ onNavigate, onConfigComp
             players: defaultPlayers,
             type: GameType.CAROM,
             subType: GameSubType.LIBRE
-          }
+          },
+          isLightOn: true
         });
       } catch (e) { console.error("Lỗi cập nhật bàn:", e); }
     }
@@ -93,7 +94,8 @@ export const MatchSetup: React.FC<MatchSetupProps> = ({ onNavigate, onConfigComp
             players: defaultPlayers,
             type: GameType.POOL,
             subType: subType // Use passed subType
-          }
+          },
+          isLightOn: true
         });
       } catch (e) { console.error("Lỗi cập nhật bàn:", e); }
     }
@@ -212,7 +214,8 @@ export const MatchSetup: React.FC<MatchSetupProps> = ({ onNavigate, onConfigComp
               players: finalPlayers,
               type: GameType.CAROM,
               subType: GameSubType.LIBRE
-            }
+            },
+            isLightOn: true
           });
         } catch (e) { console.error("Lỗi cập nhật bàn:", e); }
       }

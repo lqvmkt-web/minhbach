@@ -153,7 +153,10 @@ const PERMISSION_MODULES = [
   { label: 'Báo cáo', key: 'stats', permissions: [{ id: 'stats.view', label: 'Xem Doanh thu' }] }
 ];
 const ALL_PERMISSIONS = PERMISSION_MODULES.flatMap(m => m.permissions.map(p => p.id));
-const SYSTEM_ROLES: RoleDefinition[] = [{ id: 'sys_admin', key: UserRole.ADMIN, name: 'Admin', color: '#7c3aed', description: 'Full quyền hệ thống', permissions: ALL_PERMISSIONS, isSystem: true }];
+const SYSTEM_ROLES: RoleDefinition[] = [
+  { id: 'sys_admin', key: UserRole.ADMIN, name: 'Admin', color: '#7c3aed', description: 'Full quyền hệ thống', permissions: ALL_PERMISSIONS, isSystem: true },
+  { id: 'sys_user', key: UserRole.USER, name: 'User', color: '#3b82f6', description: 'Người dùng mặc định', permissions: [], isSystem: true }
+];
 const fmtVND = (n: number) => (Number(n || 0)).toLocaleString('vi-VN');
 
 export const Admin: React.FC<AdminProps> = ({ onNavigate }) => {
@@ -1005,7 +1008,7 @@ export const Admin: React.FC<AdminProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {showProductModal && (<div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4"><div className="bg-white w-full max-w-lg rounded-xl shadow-xl p-6 space-y-4"><h3 className="font-bold text-lg">{editingProduct ? 'Sửa' : 'Thêm'} Món</h3><input value={prodName} onChange={e => setProdName(e.target.value)} className="w-full border p-2 rounded" placeholder="Tên món" /><input type="number" value={prodPrice} onChange={e => setProdPrice(Number(e.target.value))} className="w-full border p-2 rounded" placeholder="Giá" /><div className="flex justify-end gap-2"><button onClick={() => setShowProductModal(false)} className="px-4 py-2 border rounded">Hủy</button><button onClick={handleSaveProduct} className="px-4 py-2 bg-orange-600 text-white rounded">Lưu</button></div></div></div>)}
+      {showProductModal && (<div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4"><div className="bg-white w-full max-w-lg rounded-xl shadow-xl p-6 space-y-4"><h3 className="font-bold text-lg">{editingProduct ? 'Sửa' : 'Thêm'} Món</h3><input value={prodName} onChange={e => setProdName(e.target.value)} className="w-full border p-2 rounded" placeholder="Tên món (Bắt buộc)" /><div className="grid grid-cols-2 gap-4"><input type="number" value={prodPrice} onChange={e => setProdPrice(Number(e.target.value))} className="w-full border p-2 rounded" placeholder="Giá" /><input value={prodUnit} onChange={e => setProdUnit(e.target.value)} className="w-full border p-2 rounded" placeholder="Đơn vị (lon, chai...)" /></div><div className="grid grid-cols-2 gap-4"><select value={prodCategory} onChange={e => setProdCategory(e.target.value)} className="w-full border p-2 rounded"><option value="Đồ uống">Đồ uống</option><option value="Đồ ăn">Đồ ăn</option><option value="Khác">Khác</option></select><input type="number" value={prodStock} onChange={e => setProdStock(Number(e.target.value))} className="w-full border p-2 rounded" placeholder="Tồn kho" /></div><div className="flex justify-end gap-2"><button onClick={() => setShowProductModal(false)} className="px-4 py-2 border rounded">Hủy</button><button onClick={handleSaveProduct} className="px-4 py-2 bg-orange-600 text-white rounded">Lưu</button></div></div></div>)}
 
       {showTableModal && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">

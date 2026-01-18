@@ -69,7 +69,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onStartMatch, onAutoStar
         </div>
       )}
 
-      <div className="z-10 flex flex-col md:flex-row items-stretch justify-center w-full max-w-6xl px-4 py-8 gap-8 md:gap-16 flex-1 min-h-0 overflow-hidden">
+      <div className="z-10 flex flex-col md:flex-row items-stretch justify-center w-full max-w-6xl px-4 py-2 gap-2 md:gap-16 flex-1 min-h-0 overflow-hidden">
 
         {/* --- LEFT COLUMN: IMAGE --- */}
         <div className="w-full md:w-1/2 flex justify-center items-center animate-fade-in-right relative">
@@ -84,12 +84,12 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onStartMatch, onAutoStar
         </div>
 
         {/* --- RIGHT COLUMN: CONTENT --- */}
-        <div className="w-full md:w-1/2 flex flex-col items-center justify-center animate-fade-in-left gap-6 md:gap-8">
+        <div className="w-full md:w-1/2 flex flex-col items-center justify-center animate-fade-in-left gap-2 md:gap-8">
 
           {/* 1. LOGO */}
           <div className="relative group">
             <div className="absolute inset-x-8 inset-y-4 bg-orange-500/30 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            <img src={logoImg} alt="IDO" className="relative h-20 w-auto object-contain drop-shadow-2xl hover:scale-110 transition-transform duration-300" />
+            <img src={logoImg} alt="IDO" className="relative h-14 md:h-20 w-auto object-contain drop-shadow-2xl hover:scale-110 transition-transform duration-300" />
           </div>
 
           {/* 2. SLOGAN */}
@@ -99,11 +99,13 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onStartMatch, onAutoStar
           </div>
 
           {/* 3. CLUB NAME */}
-          <div className="w-full max-w-sm bg-[#0f172a] rounded-2xl border border-white/10 p-8 flex flex-col items-center justify-center gap-4 shadow-2xl relative overflow-hidden group hover:border-white/20 transition-colors">
+          <div className="w-full max-w-sm bg-[#0f172a] rounded-2xl border border-white/10 p-4 md:p-8 flex flex-col items-center justify-center gap-2 md:gap-4 shadow-2xl relative overflow-hidden group hover:border-white/20 transition-colors">
             <div className="absolute top-0 right-0 w-40 h-40 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none group-hover:bg-blue-500/10 transition-colors"></div>
             <div className="absolute bottom-0 left-0 w-40 h-40 bg-orange-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none group-hover:bg-orange-500/10 transition-colors"></div>
             <span className="text-gray-500 font-bold uppercase tracking-[0.4em] text-xs relative z-10 group-hover:text-gray-400 transition-colors">CLB BIDA</span>
-            <span className="text-6xl md:text-7xl font-black text-white uppercase tracking-widest drop-shadow-2xl relative z-10 scale-y-90 group-hover:scale-100 transition-transform duration-300">XYZ</span>
+            <span className="text-6xl md:text-4xl font-black text-white uppercase tracking-widest drop-shadow-2xl relative z-10 scale-y-90 group-hover:scale-100 transition-transform duration-300">
+              {(import.meta.env.VITE_APP_TITLE || 'TYDO').replace('CLB Bida ', '')}
+            </span>
           </div>
 
           {/* 4. ACTIONS / LOGIN */}
@@ -114,7 +116,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onStartMatch, onAutoStar
               // --- GUEST: LOGIN ---
               <button
                 onClick={() => onNavigate(AppView.LOGIN)}
-                className="w-full group relative px-6 py-5 bg-gradient-to-r from-orange-600 to-amber-600 text-white rounded-2xl shadow-[0_4px_20px_rgba(249,115,22,0.4)] hover:shadow-[0_8px_30px_rgba(249,115,22,0.6)] transition-all transform hover:-translate-y-1 flex items-center gap-4 overflow-hidden border-t border-white/20 active:scale-95"
+                className="w-full group relative px-6 py-3 md:py-5 bg-gradient-to-r from-orange-600 to-amber-600 text-white rounded-2xl shadow-[0_4px_20px_rgba(249,115,22,0.4)] hover:shadow-[0_8px_30px_rgba(249,115,22,0.6)] transition-all transform hover:-translate-y-1 flex items-center gap-4 overflow-hidden border-t border-white/20 active:scale-95"
               >
                 <div className="w-12 h-12 rounded-full border-2 border-white/20 bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors shrink-0">
                   <LogIn size={24} className="text-white fill-current ml-1" />
@@ -129,7 +131,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate, onStartMatch, onAutoStar
               </button>
             ) : activeTable ? (
               // --- ACTIVE TABLE ---
-              <button onClick={onAutoStart} className="w-full group relative flex items-center justify-center gap-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white px-8 py-6 rounded-2xl shadow-[0_4px_20px_rgba(16,185,129,0.4)] hover:shadow-[0_8px_30px_rgba(16,185,129,0.6)] transition-all transform hover:-translate-y-1 active:scale-95 text-center border-t border-white/20">
+              <button onClick={onAutoStart} className="w-full group relative flex items-center justify-center gap-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white px-8 py-4 md:py-6 rounded-2xl shadow-[0_4px_20px_rgba(16,185,129,0.4)] hover:shadow-[0_8px_30px_rgba(16,185,129,0.6)] transition-all transform hover:-translate-y-1 active:scale-95 text-center border-t border-white/20">
                 <div className="w-12 h-12 rounded-full border-2 border-white/20 bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors shrink-0 animate-pulse">
                   <Play size={24} className="text-white fill-current ml-1" />
                 </div>

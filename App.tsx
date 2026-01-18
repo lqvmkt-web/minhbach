@@ -12,6 +12,7 @@ import { auth, db } from './firebase';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { doc, getDoc, query, collection, where, getDocs, updateDoc, serverTimestamp, onSnapshot } from 'firebase/firestore';
 
+import { PWAInstallButton } from './components/PWAInstallButton';
 // import logoImg from './logo.gif'; 
 
 const App: React.FC = () => {
@@ -212,7 +213,8 @@ const App: React.FC = () => {
           status: TableStatus.OCCUPIED,
           currentStart: serverTimestamp(),
           currentConfig: { ...config, advanced: false },
-          matchData: null
+          matchData: null,
+          isLightOn: true
         });
       }
       setCurrentView(AppView.SCOREBOARD);
@@ -348,7 +350,12 @@ const App: React.FC = () => {
     }
   };
 
-  return <div className="w-full h-[100dvh] min-h-[100dvh] overflow-x-hidden overflow-y-auto font-sans">{renderView()}</div>;
+  return (
+    <div className="w-full h-[100dvh] min-h-[100dvh] overflow-x-hidden overflow-y-auto font-sans">
+      {renderView()}
+      <PWAInstallButton />
+    </div>
+  );
 };
 
 export default App;
